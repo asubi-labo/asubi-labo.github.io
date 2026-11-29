@@ -93,12 +93,12 @@ section.philosophy p {
 }
 
 /* 1つ目（01濃緑）内の本文色 */
-section.philosophy:nth-of-type(3) p {
+section.philosophy:nth-of-type(3) p:not(.eyebrow) {
   color: rgba(245, 245, 247, 0.9);
 }
 
 /* 2つ目（02淡緑）内の本文色：落ち着きのある濃いグリーン系 */
-section.philosophy:nth-of-type(4) p {
+section.philosophy:nth-of-type(4) p:not(.eyebrow) {
   color: #243b2f;
 }
 
