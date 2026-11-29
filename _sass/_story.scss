@@ -1,34 +1,34 @@
-/* Step 3（完成）: 詳細ストーリー（濃緑 → 淡いセージグリーン → 純白へだんだん明るくなる構成） */
+/* Step 3（完成）: 詳細ストーリー（ID指定で濃緑 → 淡緑 → 純白を確実に適用） */
 section.philosophy {
   padding: 7.5rem 0;
   scroll-margin-top: 80px;
   position: relative;
 }
 
-/* 1つ目（01 // BELIEF）：深いフォレストグリーン（最も重厚なダークトーン） */
-section.philosophy:nth-of-type(3) {
+/* 1つ目（#belief：開発ができるSE）：深いフォレストグリーン（濃緑） */
+section#belief {
   background-color: var(--primary-dark);
   color: #f5f5f7;
   box-shadow: 0 0 0 100vmax var(--primary-dark);
   clip-path: inset(0 -100vmax);
 }
 
-/* 2つ目（02 // PHILOSOPHY）：淡いセージグリーン（爽やかで明るい中間トーン） */
-section.philosophy:nth-of-type(4) {
+/* 2つ目（#philosophy：傍を楽にする）：淡いセージグリーン（淡緑） */
+section#philosophy {
   background-color: #eef3f0;
   color: var(--primary-dark);
   box-shadow: 0 0 0 100vmax #eef3f0;
   clip-path: inset(0 -100vmax);
 }
 
-/* 3つ目（03 // SPIRIT）：クリーンな純白（最も明るく開放的なトーン） */
-section.philosophy:nth-of-type(5) {
+/* 3つ目（#spirit：明日に備えて遊ぶ）：クリーンな純白 */
+section#spirit {
   background-color: var(--bg-white);
   box-shadow: 0 0 0 100vmax var(--bg-white);
   clip-path: inset(0 -100vmax);
 }
 
-/* 章ナンバー（.eyebrow で明確に分離・茶系で統一） */
+/* 章ナンバー（.eyebrow：茶系・モカブラウンで統一） */
 section.philosophy .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -50,15 +50,15 @@ section.philosophy .eyebrow::before {
   background: linear-gradient(90deg, var(--accent-color), #c4aba0);
 }
 
-/* 1つ目（01濃緑）内の章ナンバー色 */
-section.philosophy:nth-of-type(3) .eyebrow {
+/* #belief（濃緑）内の章ナンバー色 */
+section#belief .eyebrow {
   color: #d4b8a8;
 }
-section.philosophy:nth-of-type(3) .eyebrow::before {
+section#belief .eyebrow::before {
   background: linear-gradient(90deg, #d4b8a8, #f0e4de);
 }
 
-/* 大見出し（標準・03白背景用） */
+/* 大見出し（標準・#spirit白背景用） */
 section.philosophy h2 {
   font-size: clamp(1.65rem, 3.4vw, 2.4rem);
   font-weight: 800;
@@ -71,20 +71,20 @@ section.philosophy h2 {
   max-width: 820px;
 }
 
-/* 1つ目（01濃緑）内の見出し色 */
-section.philosophy:nth-of-type(3) h2 {
+/* #belief（濃緑）内の見出し色 */
+section#belief h2 {
   color: #ffffff;
   border-bottom-color: rgba(255, 255, 255, 0.18);
 }
 
-/* 2つ目（02淡緑）内の見出し色：深いフォレストグリーン */
-section.philosophy:nth-of-type(4) h2 {
+/* #philosophy（淡緑）内の見出し色：深いフォレストグリーン */
+section#philosophy h2 {
   color: var(--primary-dark);
   border-bottom-color: rgba(44, 76, 59, 0.18);
 }
 
-/* 本文（標準・03白背景用） */
-section.philosophy p {
+/* 本文（標準・#spirit白背景用） */
+section.philosophy p:not(.eyebrow) {
   font-size: 1.08rem;
   color: #333336;
   line-height: 2.05;
@@ -92,13 +92,13 @@ section.philosophy p {
   margin-bottom: 1.75rem;
 }
 
-/* 1つ目（01濃緑）内の本文色 */
-section.philosophy:nth-of-type(3) p:not(.eyebrow) {
+/* #belief（濃緑）内の本文色 */
+section#belief p:not(.eyebrow) {
   color: rgba(245, 245, 247, 0.9);
 }
 
-/* 2つ目（02淡緑）内の本文色：落ち着きのある濃いグリーン系 */
-section.philosophy:nth-of-type(4) p:not(.eyebrow) {
+/* #philosophy（淡緑）内の本文色：濃いグリーン系 */
+section#philosophy p:not(.eyebrow) {
   color: #243b2f;
 }
 
@@ -106,7 +106,7 @@ section.philosophy p:last-child {
   margin-bottom: 0;
 }
 
-/* 引用ブロック（標準・03白背景用） */
+/* 引用ブロック（標準・#spirit白背景用） */
 blockquote {
   background-color: var(--bg-soft);
   border-left: 4px solid var(--primary-color);
@@ -116,14 +116,14 @@ blockquote {
   max-width: 680px;
 }
 
-/* 1つ目（01濃緑）内の引用ブロック */
-section.philosophy:nth-of-type(3) blockquote {
+/* #belief（濃緑）内の引用ブロック */
+section#belief blockquote {
   background-color: rgba(255, 255, 255, 0.1);
   border-left-color: #d4b8a8;
 }
 
-/* 2つ目（02淡緑）内の引用ブロック：純白カードに濃緑の左線 */
-section.philosophy:nth-of-type(4) blockquote {
+/* #philosophy（淡緑）内の引用ブロック：純白カードに濃緑の左線 */
+section#philosophy blockquote {
   background-color: #ffffff;
   border-left-color: var(--primary-color);
   box-shadow: 0 8px 24px rgba(24, 43, 33, 0.05);
@@ -138,7 +138,7 @@ blockquote p {
   margin-bottom: 0 !important;
 }
 
-section.philosophy:nth-of-type(3) blockquote p {
+section#belief blockquote p {
   color: #ffffff !important;
 }
 
