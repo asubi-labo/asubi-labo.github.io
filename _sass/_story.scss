@@ -1,31 +1,34 @@
-/* Step 3（改）: 詳細ストーリー（背景色の大胆な切り替え・全幅演出） */
+/* Step 3（完成）: 詳細ストーリー（濃緑 → モカブラウン → 純白へだんだん明るくなる構成） */
 section.philosophy {
   padding: 7.5rem 0;
   scroll-margin-top: 80px;
   position: relative;
 }
 
-/* 1つ目（01 // BELIEF）：クリーンな白背景 */
+/* 1つ目（01 // BELIEF）：深いフォレストグリーン（最も重厚なダークトーン） */
 section.philosophy:nth-of-type(3) {
-  background-color: var(--bg-white);
-}
-
-/* 2つ目（02 // PHILOSOPHY）：Pro風ダーク（深いフォレストグリーン）を画面全幅に広げる */
-section.philosophy:nth-of-type(4) {
   background-color: var(--primary-dark);
   color: #f5f5f7;
   box-shadow: 0 0 0 100vmax var(--primary-dark);
   clip-path: inset(0 -100vmax);
 }
 
-/* 3つ目（03 // SPIRIT）：温かみのあるライトグレーを画面全幅に広げる */
-section.philosophy:nth-of-type(5) {
-  background-color: var(--bg-soft);
-  box-shadow: 0 0 0 100vmax var(--bg-soft);
+/* 2つ目（02 // PHILOSOPHY）：温かみのあるディープモカ（一段明るい中間トーン） */
+section.philosophy:nth-of-type(4) {
+  background-color: #5c4a41;
+  color: #f5f5f7;
+  box-shadow: 0 0 0 100vmax #5c4a41;
   clip-path: inset(0 -100vmax);
 }
 
-/* 章ナンバー */
+/* 3つ目（03 // SPIRIT）：クリーンな純白（最も明るく開放的なトーン） */
+section.philosophy:nth-of-type(5) {
+  background-color: var(--bg-white);
+  box-shadow: 0 0 0 100vmax var(--bg-white);
+  clip-path: inset(0 -100vmax);
+}
+
+/* 章ナンバー（標準・白背景用） */
 section.philosophy > p:first-child {
   display: inline-flex;
   align-items: center;
@@ -47,14 +50,17 @@ section.philosophy > p:first-child::before {
   background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
 }
 
+/* ダーク・中間セクション（01・02）内の章ナンバー色 */
+section.philosophy:nth-of-type(3) > p:first-child,
 section.philosophy:nth-of-type(4) > p:first-child {
-  color: #d4b8a8;
+  color: #e6d5cc;
 }
+section.philosophy:nth-of-type(3) > p:first-child::before,
 section.philosophy:nth-of-type(4) > p:first-child::before {
-  background: linear-gradient(90deg, #d4b8a8, #ffffff);
+  background: linear-gradient(90deg, #e6d5cc, #ffffff);
 }
 
-/* 大見出し */
+/* 大見出し（標準・白背景用） */
 section.philosophy h2 {
   font-size: clamp(1.65rem, 3.4vw, 2.4rem);
   font-weight: 800;
@@ -67,12 +73,14 @@ section.philosophy h2 {
   max-width: 820px;
 }
 
+/* ダーク・中間セクション（01・02）内の見出し色 */
+section.philosophy:nth-of-type(3) h2,
 section.philosophy:nth-of-type(4) h2 {
   color: #ffffff;
-  border-bottom-color: rgba(255, 255, 255, 0.15);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
 }
 
-/* 本文 */
+/* 本文（標準・白背景用） */
 section.philosophy p {
   font-size: 1.08rem;
   color: #333336;
@@ -81,15 +89,17 @@ section.philosophy p {
   margin-bottom: 1.75rem;
 }
 
+/* ダーク・中間セクション（01・02）内の本文色 */
+section.philosophy:nth-of-type(3) p,
 section.philosophy:nth-of-type(4) p {
-  color: rgba(245, 245, 247, 0.88);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 section.philosophy p:last-child {
   margin-bottom: 0;
 }
 
-/* 引用ブロック */
+/* 引用ブロック（標準・白背景用） */
 blockquote {
   background-color: var(--bg-soft);
   border-left: 4px solid var(--primary-color);
@@ -99,9 +109,11 @@ blockquote {
   max-width: 680px;
 }
 
+/* ダーク・中間セクション（01・02）内の引用ブロック（すりガラス風） */
+section.philosophy:nth-of-type(3) blockquote,
 section.philosophy:nth-of-type(4) blockquote {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-left-color: #d4b8a8;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left-color: #e6d5cc;
 }
 
 blockquote p {
@@ -113,6 +125,7 @@ blockquote p {
   margin-bottom: 0 !important;
 }
 
+section.philosophy:nth-of-type(3) blockquote p,
 section.philosophy:nth-of-type(4) blockquote p {
   color: #ffffff !important;
 }
