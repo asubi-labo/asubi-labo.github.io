@@ -1,6 +1,6 @@
 /* Step 3（完成）: 詳細ストーリー（data-section統一・濃緑 → 淡緑 → 純白） */
 section.philosophy {
-  padding: 7.5rem 0;
+  padding: 5rem 0; /* 7.5rem → 5rem に引き締め */
   position: relative;
 }
 
@@ -64,8 +64,8 @@ section.philosophy h2 {
   color: var(--text-main);
   line-height: 1.35;
   letter-spacing: -0.025em;
-  margin-bottom: 3rem;
-  padding-bottom: 2rem;
+  margin-bottom: 1.75rem;  /* 3rem → 1.75rem に短縮 */
+  padding-bottom: 1.25rem; /* 2rem → 1.25rem に短縮 */
   border-bottom: 1px solid var(--border-light);
   max-width: 820px;
 }
@@ -143,11 +143,11 @@ section[data-section="belief"] blockquote p {
 
 @media (max-width: 768px) {
   section.philosophy {
-    padding: 4.5rem 0;
+    padding: 3.5rem 0; /* 4.5rem → 3.5rem に短縮 */
   }
   section.philosophy h2 {
-    margin-bottom: 2.25rem;
-    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;  /* 2.25rem → 1.5rem に短縮 */
+    padding-bottom: 1rem;   /* 1.5rem → 1rem に短縮 */
   }
   blockquote {
     padding: 1.5rem;
