@@ -4,74 +4,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title | default: "アスビラボ合同会社 | Asubi Labo G.K." }}</title>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
-
   <header>
     <div class="header-inner">
-      <a href="{{ '/' | relative_url }}" style="display: flex; align-items: center; gap: 1rem; text-decoration: none;">
+      <a href="{{ '/' | relative_url }}">
         <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Asubi Labo ロゴ" class="site-logo">
-        <div class="header-text">
-          <h1>アスビラボ合同会社</h1>
-          <span class="en-name">Asubi Labo G.K.</span>
-        </div>
       </a>
+      <div class="header-text">
+        <h1><a href="{{ '/' | relative_url }}" style="color: inherit; text-decoration: none;">アスビラボ合同会社</a></h1>
+        <span class="en-name">Asubi Labo G.K.</span>
+      </div>
     </div>
   </header>
 
-  {{ content }}
+  <main>
+    {{ content }}
+  </main>
 
   <footer>
-    <p style="margin-bottom: 0.75rem;">
-      <a href="{{ '/policy.html' | relative_url }}">サイトポリシー（当サイトについて）</a>
-    </p>
-    <p>&copy; 2024-2026 Asubi Labo G.K. All Rights Reserved.</p>
+    <p><a href="{{ '/policy.html' | relative_url }}">サイトポリシー（当サイトについて）</a></p>
+    <p style="margin-top: 0.75rem;">© 2024-2026 Asubi Labo G.K. All Rights Reserved.</p>
   </footer>
 
-  <!-- Apple風スクロールアニメーション制御スクリプト -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // アニメーションさせたい要素をまとめて取得
-      const targets = document.querySelectorAll(
-        ".intro-card > *, .highlight-item, section.philosophy > *, .company-info, .contact-section, .policy-page > *"
+      // 1. ヒーローエリア（最初から画面内にある要素）を順番にふわっと出す
+      const heroTargets = document.querySelectorAll(".intro-card > p, .intro-card > ul:first-of-type li, .intro-card > ul:last-of-type");
+      heroTargets.forEach((el, index) => {
+        el.classList.add("reveal");
+        el.style.transitionDelay = `${index * 0.12}s`;
+        requestAnimationFrame(() => {
+          setTimeout(() => el.classList.add("is-visible"), 50);
+        });
+      });
+
+      // 2. スクロールして画面に入ってくる要素を監視する
+      const scrollTargets = document.querySelectorAll(
+        ".highlight-item, section.philosophy > p:first-child, section.philosophy h2, section.philosophy > p, section.philosophy blockquote, section.company-info, section.contact-section, .policy-page > *"
       );
 
-      // 初期状態（透明・少し下に配置）をセット
-      targets.forEach((el) => {
+      scrollTargets.forEach((el) => {
         el.classList.add("reveal");
       });
 
-      // イントロ部分は開いた瞬間に時間差で順番にふわっと表示
-      const introItems = document.querySelectorAll(".intro-card > *");
-      introItems.forEach((el, index) => {
-        if (index === 1) el.classList.add("reveal-delay-1");
-        if (index === 2) el.classList.add("reveal-delay-2");
-        if (index === 3) el.classList.add("reveal-delay-3");
-      });
-
-      // 画面内に入ったかを監視するObserver
       const observer = new IntersectionObserver(
-        (entries) => {
+        (entries, obs) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target); // 一度表示されたら監視を解除
+              obs.unobserve(entry.target);
             }
           });
         },
         {
           root: null,
-          rootMargin: "0px 0px -12% 0px", // 画面の下から12%ほど入ったタイミングで発動
-          threshold: 0.05
+          rootMargin: "0px 0px -8% 0px",
+          threshold: 0.1
         }
       );
 
-      targets.forEach((el) => observer.observe(el));
+      scrollTargets.forEach((el) => observer.observe(el));
     });
   </script>
-
 </body>
 </html>
