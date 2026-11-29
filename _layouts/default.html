@@ -20,6 +20,13 @@
         </div>
       </div>
 
+      <!-- スマホ用：三本線（ハンバーガー）ボタン -->
+      <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- PCは横並び・スマホはプルダウン展開するナビ -->
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="{{ '/#belief' | relative_url }}">Belief</a>
         <a href="{{ '/#philosophy' | relative_url }}">Philosophy</a>
@@ -40,6 +47,25 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // スマホ用ハンバーガーメニューの開閉制御
+      const menuBtn = document.querySelector(".menu-toggle");
+      const headerNav = document.querySelector(".header-nav");
+      if (menuBtn && headerNav) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = headerNav.classList.toggle("is-open");
+          menuBtn.classList.toggle("is-active", isOpen);
+          menuBtn.setAttribute("aria-expanded", isOpen);
+        });
+
+        // メニュー内のリンクを押したら自動でメニューを閉じる
+        headerNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            headerNav.classList.remove("is-open");
+            menuBtn.classList.remove("is-active");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
       const heroTargets = document.querySelectorAll(
         ".intro-card > p, .intro-card > ul:first-of-type li, .intro-card > ul:last-of-type"
       );

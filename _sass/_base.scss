@@ -33,7 +33,7 @@ body {
 }
 
 /* =========================================
-   ヘッダー＆右側ナビゲーション
+   ヘッダー＆PC・スマホ共通2本線プルダウンメニュー
    ========================================= */
 header {
   background-color: rgba(255, 255, 255, 0.85);
@@ -89,24 +89,94 @@ header .en-name {
   letter-spacing: 0.04em;
 }
 
-.header-nav {
+/* 右上のApple風2本線ボタン（PC・スマホ共通） */
+.menu-toggle {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 1.75rem;
+  gap: 6px;
+  width: 42px;
+  height: 42px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 110;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.8px;
+  background-color: var(--text-main);
+  border-radius: 2px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* クリック時に × にクロス変形 */
+.menu-toggle.is-active span:nth-child(1) {
+  transform: translateY(3.9px) rotate(45deg);
+}
+.menu-toggle.is-active span:nth-child(2) {
+  transform: translateY(-3.9px) rotate(-45deg);
+}
+
+/* すりガラス風プルダウンメニュー（PC・スマホ共通） */
+.header-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    padding 0.35s ease;
+}
+
+.header-nav.is-open {
+  max-height: 360px;
+  opacity: 1;
+  padding: 1rem 1.5rem 1.75rem;
 }
 
 .header-nav a {
+  width: 100%;
+  max-width: 980px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--text-sub);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
   letter-spacing: 0.04em;
+  padding: 0.95rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, padding-left 0.25s ease;
+}
+
+.header-nav a:last-child {
+  border-bottom: none;
 }
 
 .header-nav a:hover {
   color: var(--primary-color);
+  padding-left: 1rem;
   text-decoration: none;
 }
 
@@ -295,9 +365,6 @@ footer {
    スマホ表示の調整（768px以下）
    ========================================= */
 @media (max-width: 768px) {
-  .header-nav {
-    display: none;
-  }
   section[data-section="company"],
   section[data-section="contact"] {
     padding: 2rem 1.5rem;
