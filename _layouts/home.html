@@ -1,16 +1,12 @@
 ---
 layout: default
 ---
-{% assign blocks = content | split: "<hr />\n<p>===</p>\n<hr />" %}
-{% if blocks.size == 1 %}
-  {% assign blocks = content | split: "===" %}
-{% endif %}
+{% assign blocks = content | split: "<p>===</p>" %}
+{% assign nav_ids = "belief,philosophy,spirit" | split: "," %}
 
 <section class="intro-card">
-  {{ blocks[0] }}
+  {{ blocks }}
 </section>
-
-{% assign nav_ids = "belief,philosophy,spirit" | split: "," %}
 
 <div class="highlights-section">
   {% for block in blocks offset: 1 limit: 3 %}
@@ -18,7 +14,7 @@ layout: default
       {% assign parts = block | split: "<hr />" %}
       {% assign idx = forloop.index0 %}
       <div class="highlight-item">
-        {{ parts[0] }}
+        {{ parts }}
         <a href="#{{ nav_ids[idx] }}" class="read-more-link">詳しく読む ↓</a>
       </div>
     {% endif %}
@@ -29,16 +25,18 @@ layout: default
   {% if block contains "<hr />" %}
     {% assign parts = block | split: "<hr />" %}
     {% assign idx = forloop.index0 %}
+    {% assign heading_part = parts | split: "<p>" | first %}
     <section id="{{ nav_ids[idx] }}" class="philosophy">
-      {{ parts[1] | replace_first: "</h2>", " — STORY</h2>" }}
+      {{ heading_part | replace: "</h2>", " — STORY</h2>" }}
+      {{ parts }}
     </section>
   {% endif %}
 {% endfor %}
 
 <section id="company" class="company-info">
-  {{ blocks[4] }}
+  {{ blocks }}
 </section>
 
 <section id="contact" class="contact-section">
-  {{ blocks[5] }}
+  {{ blocks }}
 </section>
