@@ -4,7 +4,7 @@ layout: default
 {% assign blocks = content | split: "<p>===</p>" %}
 {% assign nav_ids = "belief,philosophy,spirit" | split: "," %}
 
-<section class="intro-card">
+<section data-section="intro" class="intro-card">
   {{ blocks[0] }}
 </section>
 
@@ -26,17 +26,20 @@ layout: default
     {% assign parts = block | split: "<hr />" %}
     {% assign idx = forloop.index0 %}
     {% assign heading_part = parts[0] | split: "<p>" | first %}
-    <section id="{{ nav_ids[idx] }}" class="philosophy">
+    <span id="{{ nav_ids[idx] }}" class="scroll-anchor"></span>
+    <section data-section="{{ nav_ids[idx] }}" class="philosophy">
       {{ heading_part | replace: "</h2>", " — STORY</h2>" }}
       {{ parts[1] }}
     </section>
   {% endif %}
 {% endfor %}
 
-<section id="company" class="company-info">
+<span id="company" class="scroll-anchor"></span>
+<section data-section="company" class="company-info">
   {{ blocks[4] }}
 </section>
 
-<section id="contact" class="contact-section">
+<span id="contact" class="scroll-anchor"></span>
+<section data-section="contact" class="contact-section">
   {{ blocks[5] }}
 </section>

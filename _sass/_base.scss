@@ -32,13 +32,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ヘッダー：スリムで洗練されたナビゲーション風 */
+/* =========================================
+   ヘッダー＆右側ナビゲーション
+   ========================================= */
 header {
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  padding: 1.25rem 1.5rem;
+  padding: 1.1rem 1.5rem;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -49,7 +51,13 @@ header {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
   gap: 1rem;
 }
 
@@ -81,25 +89,56 @@ header .en-name {
   letter-spacing: 0.04em;
 }
 
-/* メインコンテナ */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.header-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.header-nav a:hover {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* =========================================
+   メインコンテナ＆ジャンプ用目印タグ
+   ========================================= */
 main {
   max-width: 980px;
   margin: 0 auto;
   padding: 0 1.5rem 6rem;
 }
 
-/* 会社情報・お問い合わせ */
-section.company-info,
-section.contact-section {
+.scroll-anchor {
+  display: block;
+  position: relative;
+  top: -85px;
+  visibility: hidden;
+}
+
+/* =========================================
+   会社情報・お問い合わせ（data-section統一版）
+   ========================================= */
+section[data-section="company"],
+section[data-section="contact"] {
   background-color: var(--bg-soft);
   border-radius: 24px;
   padding: 3.5rem;
   margin-top: 4rem;
-  scroll-margin-top: 80px;
 }
 
-section.company-info h2,
-section.contact-section h2 {
+section[data-section="company"] h2,
+section[data-section="contact"] h2 {
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--text-main);
@@ -107,39 +146,39 @@ section.contact-section h2 {
   margin-bottom: 2rem;
 }
 
-.company-info ul {
+section[data-section="company"] ul {
   list-style: none;
 }
 
-.company-info ul li {
+section[data-section="company"] ul li {
   padding: 1.1rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   font-size: 1rem;
   color: var(--text-main);
 }
 
-.company-info ul li:last-child {
+section[data-section="company"] ul li:last-child {
   border-bottom: none;
 }
 
-.company-info ul li strong {
+section[data-section="company"] ul li strong {
   display: inline-block;
   width: 140px;
   color: var(--text-sub);
   font-weight: 600;
 }
 
-section.contact-section {
+section[data-section="contact"] {
   text-align: center;
 }
 
-section.contact-section > p:first-of-type {
+section[data-section="contact"] > p:first-of-type {
   color: var(--text-sub);
   font-size: 1.05rem;
   margin-bottom: 1.5rem;
 }
 
-.contact-section > p:nth-of-type(2) a {
+section[data-section="contact"] > p:nth-of-type(2) a {
   display: inline-block;
   background-color: var(--primary-color);
   color: #ffffff;
@@ -152,13 +191,13 @@ section.contact-section > p:first-of-type {
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.contact-section > p:nth-of-type(2) a:hover {
+section[data-section="contact"] > p:nth-of-type(2) a:hover {
   background-color: var(--primary-dark);
   transform: scale(1.02);
   text-decoration: none;
 }
 
-.contact-section ul {
+section[data-section="contact"] ul {
   text-align: left;
   font-size: 0.85rem;
   color: var(--text-sub);
@@ -168,10 +207,13 @@ section.contact-section > p:first-of-type {
   line-height: 1.8;
 }
 
-.contact-section ul li {
+section[data-section="contact"] ul li {
   margin-bottom: 0.4rem;
 }
 
+/* =========================================
+   リンク・フッター・下層ページ
+   ========================================= */
 a {
   color: var(--primary-color);
   text-decoration: none;
@@ -191,7 +233,6 @@ footer {
   border-top: 1px solid var(--border-light);
 }
 
-/* 下層ページ（サイトポリシーなど） */
 .policy-page {
   padding: 5.5rem 0 4rem;
   max-width: 720px;
@@ -250,13 +291,19 @@ footer {
   text-decoration: none;
 }
 
+/* =========================================
+   スマホ表示の調整（768px以下）
+   ========================================= */
 @media (max-width: 768px) {
-  section.company-info,
-  section.contact-section {
+  .header-nav {
+    display: none;
+  }
+  section[data-section="company"],
+  section[data-section="contact"] {
     padding: 2rem 1.5rem;
     border-radius: 18px;
   }
-  .company-info ul li strong {
+  section[data-section="company"] ul li strong {
     display: block;
     margin-bottom: 0.25rem;
   }
