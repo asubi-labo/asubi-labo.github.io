@@ -1,46 +1,44 @@
 ---
 layout: default
 ---
-{% assign blocks = content | split: "<p>===</p>" %}
+{% assign blocks = content | split: "<hr />\n<p>===</p>\n<hr />" %}
+{% if blocks.size == 1 %}
+  {% assign blocks = content | split: "===" %}
+{% endif %}
 
-<main>
-  <!-- 00 // INTRODUCTION -->
-  <section class="intro-card">
-    {{ blocks[0] }}
-  </section>
+<section class="intro-card">
+  {{ blocks[0] }}
+</section>
 
-  <!-- 前半：ハイライト（タイトル ＋ 2〜3行導入） -->
-  <section class="highlights-section">
-    {% for block in blocks offset: 1 %}
-      {% if block contains "<hr />" %}
-        {% assign parts = block | split: "<hr />" %}
-        <div class="highlight-item">
-          {{ parts[0] }}
-          <a href="#detail-{{ forloop.index }}" class="read-more-link">詳しく読む ↓</a>
-        </div>
-      {% endif %}
-    {% endfor %}
-  </section>
+{% assign nav_ids = "belief,philosophy,spirit" | split: "," %}
 
-  <!-- 後半：詳細ストーリー -->
-  {% for block in blocks offset: 1 %}
+<div class="highlights-section">
+  {% for block in blocks offset: 1 limit: 3 %}
     {% if block contains "<hr />" %}
       {% assign parts = block | split: "<hr />" %}
-      {% assign heading_part = parts[0] | split: "</h2>" | first %}
-      <section id="detail-{{ forloop.index }}" class="philosophy">
-        {{ heading_part }} — STORY</h2>
-        {{ parts[1] }}
-      </section>
+      {% assign idx = forloop.index0 %}
+      <div class="highlight-item">
+        {{ parts[0] }}
+        <a href="#{{ nav_ids[idx] }}" class="read-more-link">詳しく読む ↓</a>
+      </div>
     {% endif %}
   {% endfor %}
+</div>
 
-  <!-- 会社情報 -->
-  <section class="company-info">
-    {{ blocks[4] }}
-  </section>
+{% for block in blocks offset: 1 limit: 3 %}
+  {% if block contains "<hr />" %}
+    {% assign parts = block | split: "<hr />" %}
+    {% assign idx = forloop.index0 %}
+    <section id="{{ nav_ids[idx] }}" class="philosophy">
+      {{ parts[1] | replace_first: "</h2>", " — STORY</h2>" }}
+    </section>
+  {% endif %}
+{% endfor %}
 
-  <!-- お問い合わせ -->
-  <section class="contact-section">
-    {{ blocks[5] }}
-  </section>
-</main>
+<section id="company" class="company-info">
+  {{ blocks[4] }}
+</section>
+
+<section id="contact" class="contact-section">
+  {{ blocks[5] }}
+</section>

@@ -10,13 +10,22 @@
 <body>
   <header>
     <div class="header-inner">
-      <a href="{{ '/' | relative_url }}">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Asubi Labo ロゴ" class="site-logo">
-      </a>
-      <div class="header-text">
-        <h1><a href="{{ '/' | relative_url }}" style="color: inherit; text-decoration: none;">アスビラボ合同会社</a></h1>
-        <span class="en-name">Asubi Labo G.K.</span>
+      <div class="header-brand">
+        <a href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Asubi Labo ロゴ" class="site-logo">
+        </a>
+        <div class="header-text">
+          <h1><a href="{{ '/' | relative_url }}" style="color: inherit; text-decoration: none;">アスビラボ合同会社</a></h1>
+          <span class="en-name">Asubi Labo G.K.</span>
+        </div>
       </div>
+
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="{{ '/#belief' | relative_url }}">Belief</a>
+        <a href="{{ '/#philosophy' | relative_url }}">Philosophy</a>
+        <a href="{{ '/#spirit' | relative_url }}">Spirit</a>
+        <a href="{{ '/#company' | relative_url }}">Company</a>
+      </nav>
     </div>
   </header>
 
@@ -31,42 +40,40 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // 1. ヒーローエリア（最初から画面内にある要素）を順番にふわっと出す
-      const heroTargets = document.querySelectorAll(".intro-card > p, .intro-card > ul:first-of-type li, .intro-card > ul:last-of-type");
+      const heroTargets = document.querySelectorAll(
+        ".intro-card > p, .intro-card > ul:first-of-type li, .intro-card > ul:last-of-type"
+      );
       heroTargets.forEach((el, index) => {
         el.classList.add("reveal");
         el.style.transitionDelay = `${index * 0.12}s`;
-        requestAnimationFrame(() => {
-          setTimeout(() => el.classList.add("is-visible"), 50);
-        });
       });
 
-      // 2. スクロールして画面に入ってくる要素を監視する
       const scrollTargets = document.querySelectorAll(
-        ".highlight-item, section.philosophy > p:first-child, section.philosophy h2, section.philosophy > p, section.philosophy blockquote, section.company-info, section.contact-section, .policy-page > *"
+        ".highlight-item, section.philosophy .eyebrow, section.philosophy h2, section.philosophy > p, section.philosophy blockquote, section.company-info, section.contact-section, .policy-page > *"
       );
-
       scrollTargets.forEach((el) => {
         el.classList.add("reveal");
       });
 
+      const allTargets = [...heroTargets, ...scrollTargets];
       const observer = new IntersectionObserver(
-        (entries, obs) => {
+        (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
-              obs.unobserve(entry.target);
+            } else {
+              entry.target.classList.remove("is-visible");
             }
           });
         },
         {
           root: null,
-          rootMargin: "0px 0px -8% 0px",
-          threshold: 0.1
+          rootMargin: "0px 0px -5% 0px",
+          threshold: 0.05
         }
       );
 
-      scrollTargets.forEach((el) => observer.observe(el));
+      allTargets.forEach((el) => observer.observe(el));
     });
   </script>
 </body>
