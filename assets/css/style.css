@@ -258,19 +258,42 @@ section.intro-card {
   text-decoration: none;
 }
 
-/* スマホ表示では1列カードに切り替え */
+/* スマホ表示（768px以下）：Apple風横スワイプカルーセル */
 @media (max-width: 768px) {
   .highlights-section {
-    grid-template-columns: 1fr;
-    padding: 3.5rem 0;
-    gap: 1.25rem;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 1rem;
+    padding: 3.5rem 1.5rem;
+    /* mainの左右余白（1.5rem）を打ち消して画面端までスワイプできるようにする */
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    /* スクロールバーを隠してスッキリ見せる */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
+
+  .highlights-section::-webkit-scrollbar {
+    display: none;
+  }
+
   .highlight-item,
   .highlight-item:first-child {
+    /* 画面幅の82%にすることで、次のカードが右端に約18%チラ見えする */
+    flex: 0 0 82%;
+    scroll-snap-align: center;
     padding: 2.25rem 1.75rem;
-    border-radius: 22px;
+    border-radius: 24px;
+  }
+
+  .highlight-item:first-child h2 {
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   }
 }
+
 
 
 /* =========================================
