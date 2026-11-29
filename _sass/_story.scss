@@ -1,0 +1,133 @@
+/* Step 3（改）: 詳細ストーリー（背景色の大胆な切り替え・全幅演出） */
+section.philosophy {
+  padding: 7.5rem 0;
+  scroll-margin-top: 80px;
+  position: relative;
+}
+
+/* 1つ目（01 // BELIEF）：クリーンな白背景 */
+section.philosophy:nth-of-type(3) {
+  background-color: var(--bg-white);
+}
+
+/* 2つ目（02 // PHILOSOPHY）：Pro風ダーク（深いフォレストグリーン）を画面全幅に広げる */
+section.philosophy:nth-of-type(4) {
+  background-color: var(--primary-dark);
+  color: #f5f5f7;
+  box-shadow: 0 0 0 100vmax var(--primary-dark);
+  clip-path: inset(0 -100vmax);
+}
+
+/* 3つ目（03 // SPIRIT）：温かみのあるライトグレーを画面全幅に広げる */
+section.philosophy:nth-of-type(5) {
+  background-color: var(--bg-soft);
+  box-shadow: 0 0 0 100vmax var(--bg-soft);
+  clip-path: inset(0 -100vmax);
+}
+
+/* 章ナンバー */
+section.philosophy > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+section.philosophy > p:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+section.philosophy:nth-of-type(4) > p:first-child {
+  color: #d4b8a8;
+}
+section.philosophy:nth-of-type(4) > p:first-child::before {
+  background: linear-gradient(90deg, #d4b8a8, #ffffff);
+}
+
+/* 大見出し */
+section.philosophy h2 {
+  font-size: clamp(1.65rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-light);
+  max-width: 820px;
+}
+
+section.philosophy:nth-of-type(4) h2 {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 本文 */
+section.philosophy p {
+  font-size: 1.08rem;
+  color: #333336;
+  line-height: 2.05;
+  max-width: 680px;
+  margin-bottom: 1.75rem;
+}
+
+section.philosophy:nth-of-type(4) p {
+  color: rgba(245, 245, 247, 0.88);
+}
+
+section.philosophy p:last-child {
+  margin-bottom: 0;
+}
+
+/* 引用ブロック */
+blockquote {
+  background-color: var(--bg-soft);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 0 20px 20px 0;
+  padding: 2rem 2.25rem;
+  margin: 3rem 0;
+  max-width: 680px;
+}
+
+section.philosophy:nth-of-type(4) blockquote {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-left-color: #d4b8a8;
+}
+
+blockquote p {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem) !important;
+  font-weight: 700;
+  color: var(--primary-dark) !important;
+  line-height: 1.6 !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 0 !important;
+}
+
+section.philosophy:nth-of-type(4) blockquote p {
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  section.philosophy {
+    padding: 4.5rem 0;
+  }
+  section.philosophy h2 {
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.5rem;
+  }
+  blockquote {
+    padding: 1.5rem;
+    margin: 2.25rem 0;
+    border-radius: 0 16px 16px 0;
+  }
+}
