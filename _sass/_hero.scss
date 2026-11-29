@@ -9,11 +9,11 @@ section.intro-card {
   border-bottom: 1px solid var(--border-light);
 }
 
-.intro-card > p:first-child {
+.intro-card .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--primary-color);
+  color: var(--accent-color);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 2.5rem;

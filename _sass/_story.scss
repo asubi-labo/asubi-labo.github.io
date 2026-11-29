@@ -28,8 +28,8 @@ section.philosophy:nth-of-type(5) {
   clip-path: inset(0 -100vmax);
 }
 
-/* 章ナンバー（すべて茶系・モカブラウンで統一） */
-section.philosophy > p:first-child {
+/* 章ナンバー（.eyebrow で明確に分離・茶系で統一） */
+section.philosophy .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -42,7 +42,7 @@ section.philosophy > p:first-child {
   margin-bottom: 1.25rem;
 }
 
-section.philosophy > p:first-child::before {
+section.philosophy .eyebrow::before {
   content: "";
   display: inline-block;
   width: 24px;
@@ -50,21 +50,12 @@ section.philosophy > p:first-child::before {
   background: linear-gradient(90deg, var(--accent-color), #c4aba0);
 }
 
-/* 1つ目（01濃緑）内の章ナンバー色：濃緑に映える明るいモカベージュ */
-section.philosophy:nth-of-type(3) > p:first-child {
-  color: #d4b8a8;
-}
-section.philosophy:nth-of-type(3) > p:first-child::before {
-  background: linear-gradient(90deg, #d4b8a8, #f0e4de);
-}
-
-
 /* 1つ目（01濃緑）内の章ナンバー色 */
-section.philosophy:nth-of-type(3) > p:first-child {
+section.philosophy:nth-of-type(3) .eyebrow {
   color: #d4b8a8;
 }
-section.philosophy:nth-of-type(3) > p:first-child::before {
-  background: linear-gradient(90deg, #d4b8a8, #ffffff);
+section.philosophy:nth-of-type(3) .eyebrow::before {
+  background: linear-gradient(90deg, #d4b8a8, #f0e4de);
 }
 
 /* 大見出し（標準・03白背景用） */

@@ -1,4 +1,5 @@
 00 // INTRODUCTION
+{:.eyebrow}
 
 - **開発ができるSE** <span>プログラマーからの出発</span>
 - **傍（はた）を楽にする** <span>「働く」という漢字は日本の国字</span>
